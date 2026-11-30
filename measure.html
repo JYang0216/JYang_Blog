@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>measure</title></head>
+<body>
+<iframe id="f" src="./" style="width:390px;height:1200px;border:0"></iframe>
+<pre id="out">loading</pre>
+<script>
+var f = document.getElementById('f');
+f.addEventListener('load', function () {
+  setTimeout(function () {
+    var d = f.contentDocument;
+    var w = f.contentWindow;
+    var rows = [];
+    rows.push('innerWidth=' + w.innerWidth);
+    rows.push('docScrollWidth=' + d.documentElement.scrollWidth);
+    rows.push('bodyScrollWidth=' + d.body.scrollWidth);
+    var all = d.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > w.innerWidth + 1) {
+        rows.push(el.tagName + '.' + (el.className || '') + ' right=' + Math.round(r.right) + ' w=' + Math.round(r.width));
+      }
+    }
+    document.getElementById('out').textContent = rows.join('\n');
+  }, 2500);
+});
+</script>
+</body>
+</html>

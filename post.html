@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章 - JYang's Blog</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 代码高亮 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">JYang<span class="accent">.</span>Blog</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">文章</a></li>
+        <li><a href="about.html" class="nav-link">关于</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <article class="post-content" id="postContent">
+      <div class="loading">加载中...</div>
+    </article>
+
+    <div class="post-nav" id="postNav"></div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> JYang · Powered by Markdown &amp; 纯静态页面</p>
+  </footer>
+
+  <!-- Markdown 渲染 + 代码高亮，使用 CDN，无需构建 -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/highlight.min.js"></script>
+  <script src="posts.js"></script>
+  <script src="js/post.js"></script>
+</body>
+</html>

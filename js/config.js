@@ -9,15 +9,15 @@
  * baseUrl 使用相对路径 './'，本地和 GitHub Pages 子路径部署都无需修改。
  */
 var SITE_CONFIG = {
-  title: 'JYang',
-  description: 'JYang 的个人博客 | 嵌入式开发 / C语言 / STM32 / ESP32 / RTOS / AI 工具实践',
+  title: 'JYang Blog',
+  description: 'JYang Blog | 嵌入式开发 / C语言 / STM32 / ESP32 / RTOS / AI 工具实践',
   author: 'JYang',
   bio: '在嵌入式开发与 AI 工具之间来回折腾，喜欢用简单的方案解决实际问题。',
   authorTitle: '嵌入式开发工程师',
   baseUrl: './',
   socials: [
-    { name: 'GitHub', url: 'https://github.com/' },
-    { name: 'Email', url: 'mailto:example@example.com' }
+    { name: 'GitHub', url: 'https://jyang0216.github.io/JYang_Blog/' },
+    { name: 'CSDN', url: 'https://geekyang.blog.csdn.net' }
   ],
   // 侧边栏标签云（可自由增删，点击后可筛选文章）
   globalTags: [

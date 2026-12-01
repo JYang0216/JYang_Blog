@@ -5,7 +5,7 @@ const zlib = require('zlib');
 
 const SRC = 'E:/Embedded_Projects/02_Code_Projects/AI_Coding_Projects/AI_JYang_Blog';
 const OUT = path.join(SRC, 'edgeone-deploy.zip');
-const INCLUDE = ['index.html', 'about.md', 'css', 'js', 'posts', '.nojekyll', 'README.md'];
+const INCLUDE = ['index.html', 'css', 'js', 'posts', '.nojekyll', 'README.md'];
 
 // ---------- 收集文件 ----------
 const entries = [];

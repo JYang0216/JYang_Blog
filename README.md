@@ -1,4 +1,4 @@
-# JYang's Blog
+# JYang Blog
 
 纯静态个人博客：HTML + CSS + JavaScript，Markdown 驱动内容，零构建、零依赖。
 
@@ -7,8 +7,7 @@
 ## 目录结构
 
 ```
-├── index.html           # 唯一页面壳（导航 + #app + 页脚）
-├── about.md             # 关于页正文（Markdown）
+├── index.html           # 唯一页面壳（导航 + #app + 页脚 + 关于页模板）
 ├── posts/               # 文章正文
 │   ├── embedded-learning-roadmap.md
 │   ├── hello-world.md
@@ -18,6 +17,8 @@
 ├── css/
 │   ├── style.css        # 核心样式（导航、卡片、侧边栏、页脚）
 │   ├── article.css      # 文章正文排版
+│   ├── about.css        # 关于页样式
+│   ├── home.css         # 首页首屏与文章列表样式
 │   └── responsive.css   # 响应式 + 深色模式 + 打印
 ├── js/
 │   ├── config.js        # 站点配置 + 文章元数据
@@ -51,7 +52,7 @@
 
 ## 本地预览
 
-浏览器对 `file://` 下的 fetch 有限制，文章和关于页需要通过 HTTP 访问：
+浏览器对 `file://` 下的 fetch 有限制，文章页需要通过 HTTP 访问；关于页内容已内联在 `index.html` 的模板中，直接打开也能正常显示。
 
 ```bash
 # 任选其一
@@ -79,8 +80,11 @@ npx serve .
 
 ## 技术说明
 
-- Markdown 渲染：[marked.js](https://github.com/markedjs/marked)（CDN）
-- 代码高亮：[highlight.js](https://highlightjs.org/)（CDN）
+- Markdown 渲染：[marked.js](https://github.com/markedjs/marked)，文章页按需加载
+- 关于页：内容内联在 `index.html` 的 `<template id="aboutTemplate">`，由 `renderAbout()` 克隆渲染，不依赖网络请求
+- 代码高亮：[highlight.js](https://highlightjs.org/)，样式与脚本均随文章页按需加载
+- 字体：Inter / Space Grotesk / JetBrains Mono / Noto Sans SC，样式异步加载，不阻塞首屏
+- 首页与关于页只依赖本地脚本，CDN 不可用时仍可正常浏览
 - 字体：Inter / Space Grotesk / JetBrains Mono / Noto Sans SC
 - 深色模式：跟随系统 `prefers-color-scheme`
 - 响应式：1024px 以上双栏，以下单栏；移动端折叠菜单

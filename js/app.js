@@ -22,6 +22,21 @@ function handleSearch(query) {
   }
 }
 
+function resetHomeFilter(event) {
+  if (event) event.preventDefault();
+
+  currentSearch = '';
+  currentTag = '';
+  syncSearchInput('');
+
+  var hash = window.location.hash;
+  if (hash && hash !== '#/' && hash !== '#') {
+    window.location.hash = '#/';
+  } else {
+    renderHome({ search: '', tag: '' });
+  }
+}
+
 function toggleMobileMenu() {
   var menu = document.getElementById('navMenu');
   if (menu) menu.classList.toggle('open');
@@ -76,11 +91,6 @@ document.addEventListener('click', function (e) {
 
 /* ---------------- 路由注册 ---------------- */
 (function () {
-  marked.use({
-    breaks: true,
-    gfm: true
-  });
-
   Router.addRoute(/^#\/$/, function () {
     currentTag = '';
     renderHome({ search: currentSearch, tag: currentTag });

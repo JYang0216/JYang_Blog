@@ -21,7 +21,7 @@ js/router.js        # hash 路由表
 js/renderer.js      # 页面渲染（首页 / 文章 / 关于 / 404）
 js/app.js           # 搜索、菜单、回到顶部、路由注册
 posts/*.md          # 文章正文
-about.md            # 关于页正文
+css/about.css       # 关于页样式（内容内联在 index.html）
 ```
 
 页面切换靠 hash（`#/`、`#/article/xxx`、`#/about`），刷新不会 404，静态托管零配置。
